@@ -1,4 +1,4 @@
-package com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model;
+package com.hw.mybatis.hiem_sreynit_06_spring_homwork02.util;
 
 
 import java.time.ZoneId;

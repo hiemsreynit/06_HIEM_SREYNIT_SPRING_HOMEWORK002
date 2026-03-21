@@ -10,7 +10,11 @@ import java.util.List;
 public interface StudentServices {
     List<Students> getAllStudents(Integer page, Integer size);
 
-    Students getStudentById(Integer studentId);
+    Students getStudentById(Long studentId);
 
     Students createStudent(StudentRequest request);
+
+    void deleteStudentById(Long studentId);
+
+    Students updateStudentById(Long studentId, StudentRequest request);
 }

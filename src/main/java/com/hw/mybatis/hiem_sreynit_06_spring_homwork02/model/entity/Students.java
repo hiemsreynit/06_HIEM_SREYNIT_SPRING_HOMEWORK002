@@ -14,5 +14,5 @@ public class Students {
     private String studentName;
     private String email;
     private String phoneNumber;
-    private List<Courses> courseId;
+    private List<Courses> courses;
 }

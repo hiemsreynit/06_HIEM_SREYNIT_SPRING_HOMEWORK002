@@ -1,4 +1,3 @@
-
 INSERT INTO instructors
 VALUES (default, 'Tong Bopha', 'bopha12@gmail.com'),
        (default, 'Chann Kanhchana', 'kchana@gmail.com'),
@@ -39,7 +38,7 @@ VALUES (default, 'Java', 'Java is a powerful language.', 1),
        (default, 'Microservices', 'Designing distributed systems with Spring Cloud.', 3),
        (default, 'Responsive UI', 'Building layouts that work on all devices.', 4),
        (default, 'PostgreSQL Pro', 'Advanced indexing and query optimization.', 5),
-       (default, 'Next.js App Router', 'Dynamic rendering and server components.',6),
+       (default, 'Next.js App Router', 'Dynamic rendering and server components.', 6),
        (default, 'System Design', 'Scaling applications for millions of users.', 7),
        (default, 'Figma Prototyping', 'Creating high-fidelity interactive designs.', 8),
        (default, 'Clean Code', 'Best practices for readable and maintainable code.', 9),
@@ -68,3 +67,14 @@ VALUES (1, 3),
        (14, 1),
        (15, 9),
        (16, 12);
+
+
+INSERT INTO student_courses
+VALUES (1, 5),
+       (4, 6),
+       (8, 2);
+
+SELECT *
+FROM student_courses sc
+         INNER JOIN courses c ON sc.course_id = c.course_id
+WHERE student_id = 1;

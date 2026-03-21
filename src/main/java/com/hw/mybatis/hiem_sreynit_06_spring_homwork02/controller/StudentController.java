@@ -1,10 +1,9 @@
 package com.hw.mybatis.hiem_sreynit_06_spring_homwork02.controller;
 
-import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.TimeStampFormatter;
+import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.response.ApiResponse;
+import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.util.TimeStampFormatter;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.entity.Students;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.request.StudentRequest;
-import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.response.ApiInstructorResponse;
-import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.response.ApiStudentResponse;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.services.StudentServices;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,12 +24,12 @@ public class StudentController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiStudentResponse<List<Students>>> getAllStudents(
+    public ResponseEntity<ApiResponse<List<Students>>> getAllStudents(
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size
     ) {
         List<Students> students = studentServices.getAllStudents(page, size);
-        ApiStudentResponse<List<Students>> response = ApiStudentResponse.<List<Students>>builder().
+        ApiResponse<List<Students>> response = ApiResponse.<List<Students>>builder().
                 success(true).
                 status(HttpStatus.OK).
                 message("Students retrieved successfully.").
@@ -40,34 +39,32 @@ public class StudentController {
     }
 
     @GetMapping("/{student-id}")
-    public ResponseEntity<ApiStudentResponse<Students>> getStudentById(
-            @PathVariable("student-id") Integer studentId
+    public ResponseEntity<ApiResponse<Students>> getStudentById(
+            @PathVariable("student-id") Long studentId
     ) {
         Students student = studentServices.getStudentById(studentId);
-        ApiStudentResponse<Students> response;
         if (!(student == null)) {
-             response = ApiStudentResponse.<Students>builder()
-                .success(true).
-                status(HttpStatus.FOUND).
-                message("Student retrieved successfully.").
-                payload(student).
-                timestamp(TimeStampFormatter.formatter.format(Instant.now())).build();
+            return ResponseEntity.ok(ApiResponse.<Students>builder()
+                    .success(true).
+                    status(HttpStatus.FOUND).
+                    message("Student retrieved successfully.").
+                    payload(student).
+                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build());
         } else {
-            response = ApiStudentResponse.<Students>builder()
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.<Students>builder()
                     .success(false).
                     status(HttpStatus.NOT_FOUND).
                     message("No Student found with the given ID.").
-                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build();
+                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build());
         }
-        return ResponseEntity.ok(response);
     }
 
     @PostMapping
-    public ResponseEntity<ApiStudentResponse<Students>> createStudent(
+    public ResponseEntity<ApiResponse<Students>> createStudent(
             @RequestBody StudentRequest request
     ) {
         Students newStudent = studentServices.createStudent(request);
-        ApiStudentResponse<Students> response = ApiStudentResponse.<Students>builder().
+        ApiResponse<Students> response = ApiResponse.<Students>builder().
                 success(true).
                 status(HttpStatus.CREATED).
                 message("Student created successfully.").
@@ -75,4 +72,54 @@ public class StudentController {
                 timestamp(TimeStampFormatter.formatter.format(Instant.now())).build();
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+    @DeleteMapping("/{student-id}")
+    public ResponseEntity<ApiResponse<Students>> deleteStudentById(
+            @PathVariable("student-id") Long studentId
+    ) {
+        Students student = studentServices.getStudentById(studentId);
+        if (!(student == null)) {
+            studentServices.deleteStudentById(studentId);
+            return ResponseEntity.ok(ApiResponse.<Students>builder().
+                    success(true).
+                    status(HttpStatus.OK).
+                    message("Student deleted successfully.").
+                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build()
+            );
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                    ApiResponse.<Students>builder().
+                            success(false).
+                            status(HttpStatus.NOT_FOUND).
+                            message("No Student found with the given ID.").
+                            timestamp(TimeStampFormatter.formatter.format(Instant.now())).build()
+            );
+        }
+    }
+
+    @PutMapping("/{student-id}")
+    public ResponseEntity<ApiResponse<Students>> updateStudentById (
+            @PathVariable("student-id") Long studentId,
+            @RequestBody StudentRequest request
+    ) {
+        Students student = studentServices.getStudentById(studentId);
+        if (!(student == null)) {
+            student = studentServices.updateStudentById(studentId, request);
+            return ResponseEntity.ok(ApiResponse.<Students>builder().
+                    success(true).
+                    status(HttpStatus.OK).
+                    message("Student updated successfully.").
+                    payload(student).
+                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build()
+                    );
+        } else {
+            return ResponseEntity.ok(ApiResponse.<Students>builder().
+                    success(false).
+                    status(HttpStatus.NOT_FOUND).
+                    message("No Student found with given ID.").
+                    timestamp(TimeStampFormatter.formatter.format(Instant.now())).build()
+            );
+        }
+    }
+
 }

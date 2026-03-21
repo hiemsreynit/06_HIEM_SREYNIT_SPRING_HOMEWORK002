@@ -16,13 +16,13 @@ public interface InstructorRepository {
     })
 
     @Select("""
-        SELECT * FROM instructors OFFSET #{offset} LIMIT #{size}
+        SELECT * FROM instructors OFFSET #{offset} LIMIT #{size};
     """)
     List<Instructors> getAllInstructors(Integer offset, Integer size);
 
     @ResultMap("instructorMapper")
     @Select("""
-        SELECT * FROM instructors WHERE instructor_id = #{instructorId}
+        SELECT * FROM instructors WHERE instructor_id = #{instructorId};
     """)
     Instructors getInstructorById(Integer instructorId);
 
@@ -33,7 +33,7 @@ public interface InstructorRepository {
     Instructors createInstructor(@Param("request") InstructorRequest request);
 
     @Select("""
-        DELETE FROM instructors WHERE instructor_id = #{instructorId} RETURNING *;
+        DELETE FROM instructors WHERE instructor_id = #{instructorId};
     """)
     void deleteById(Integer instructorId);
 
