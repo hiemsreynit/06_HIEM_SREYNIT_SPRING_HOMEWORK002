@@ -1,12 +1,10 @@
 package com.hw.mybatis.hiem_sreynit_06_spring_homwork02.services.impl;
 
-import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.entity.Courses;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.entity.Students;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.model.request.StudentRequest;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.respository.StudentCoursesRepository;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.respository.StudentRepository;
 import com.hw.mybatis.hiem_sreynit_06_spring_homwork02.services.StudentServices;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
