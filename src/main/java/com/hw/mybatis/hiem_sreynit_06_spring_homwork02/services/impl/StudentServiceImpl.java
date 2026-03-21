@@ -60,7 +60,6 @@ public class StudentServiceImpl implements StudentServices {
             studentCoursesRepository.deleteAllCourseByStudentId(studentId);
             for (Long courseId : request.courseId()) {
                 studentCoursesRepository.insertStudentAndCourse(student.getStudentId(), courseId);
-//                student.setCourses(newCourses);
             }
         }
         return studentRepository.getStudentById(student.getStudentId());
